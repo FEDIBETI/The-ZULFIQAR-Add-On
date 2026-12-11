@@ -1,0 +1,6 @@
+# Generated build output
+/dist/
+
+# Python
+__pycache__/
+*.py[cod]
