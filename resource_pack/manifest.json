@@ -1,0 +1,30 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "The ZULFIQAR Add-On",
+    "description": "The ZULFIQAR Add-On Resource Pack",
+    "uuid": "0b6dd341-7d8c-b576-50e5-53dbb67ad5e2",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 16, 0]
+  },
+  "metadata": {
+    "authors": ["FEDIBETI"],
+    "generated_with": {
+      "blockbench_item_wizard": ["1.2.4"]
+    }
+  },
+  "modules": [
+    {
+      "description": "The ZULFIQAR Add-On",
+      "type": "resources",
+      "uuid": "d62187cc-cdf3-fab8-d062-d83ad2c7841e",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "afeaf573-138d-e483-d755-c673ecc53cae",
+      "version": [1, 0, 0]
+    }
+  ]
+}
