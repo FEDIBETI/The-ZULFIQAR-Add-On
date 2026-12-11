@@ -19,11 +19,14 @@ The add-on introduces **ZULFIQAR**, a custom sword item, through a linked Behavi
 
 ## Download and install
 
-1. Open the repository's **Releases** page and download `The-ZULFIQAR-Add-On.mcaddon` from the latest release.
-2. Open the downloaded `.mcaddon` file with Minecraft Bedrock Edition.
-3. Allow Minecraft to import the Behavior Pack and Resource Pack.
-4. Open your world settings and enable both **The ZULFIQAR Add-On Behavior Pack** and **The ZULFIQAR Add-On Resource Pack**.
-5. Enter the world. The item identifier is `fedibeti:zulfiqar`; use the appropriate Bedrock command or item-access method for your version.
+1. Open the repository's [Releases page](https://github.com/FEDIBETI/The-ZULFIQAR-Add-On/releases/latest) and download the add-on from the latest release.
+2. If the downloaded filename ends in `.zip` (for example, `The.ZULFIQAR.Add-On.mcaddon.zip`), extract the ZIP archive first.
+3. Find the `.mcaddon` file inside the extracted folder.
+4. Open that `.mcaddon` file with Minecraft Bedrock Edition and allow Minecraft to import it.
+5. Open your world settings and enable both **The ZULFIQAR Add-On Behavior Pack** and **The ZULFIQAR Add-On Resource Pack**.
+6. Enter the world. The item identifier is `fedibeti:zulfiqar`; use the appropriate Bedrock command or item-access method for your version.
+
+**Important:** Do not just rename the outer ZIP file to `.mcaddon`. Extract it and open the actual `.mcaddon` file inside.
 
 ## Compatibility
 
