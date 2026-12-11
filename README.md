@@ -1,82 +1,111 @@
 # ⚔️ The ZULFIQAR Add-On
 
-A Minecraft Bedrock Edition add-on that adds **ZULFIQAR**, a custom sword item, to the game.
+A custom-item add-on for **Minecraft Bedrock Edition**, created by **FEDIBETI**.
 
-Created by **FEDIBETI**.
+The add-on introduces **ZULFIQAR**, a custom sword item, through a linked Behavior Pack and Resource Pack.
+
+[![Validate and build add-on](https://github.com/FEDIBETI/The-ZULFIQAR-Add-On/actions/workflows/validate.yml/badge.svg)](https://github.com/FEDIBETI/The-ZULFIQAR-Add-On/actions/workflows/validate.yml)
 
 ## Features
 
-- Custom item identifier: `fedibeti:zulfiqar`
-- In-game display name: `ZULFIQAR`
-- Attack damage: **20**
-- Maximum stack size: **1**
-- Enchantability value: **50** (sword enchantment slot)
-- Uses a custom item texture.
-- Includes a Behavior Pack and a Resource Pack.
+| Property | Value |
+| --- | --- |
+| Item name | ZULFIQAR |
+| Identifier | `fedibeti:zulfiqar` |
+| Attack damage | 20 |
+| Maximum stack size | 1 |
+| Enchantability | 50 (sword slot) |
+| Custom texture | Included |
+
+## Download and install
+
+1. Open the repository's **Releases** page and download `The-ZULFIQAR-Add-On.mcaddon` from the latest release.
+2. Open the downloaded `.mcaddon` file with Minecraft Bedrock Edition.
+3. Allow Minecraft to import the Behavior Pack and Resource Pack.
+4. Open your world settings and enable both **The ZULFIQAR Add-On Behavior Pack** and **The ZULFIQAR Add-On Resource Pack**.
+5. Enter the world. The item identifier is `fedibeti:zulfiqar`; use the appropriate Bedrock command or item-access method for your version.
 
 ## Compatibility
 
-The Behavior Pack manifest declares a minimum engine version of **1.20.0**. The item definition uses format version **1.20.50**. The Resource Pack manifest declares a minimum engine version of **1.16.0**.
+- The Behavior Pack manifest declares a minimum engine version of **1.20.0**.
+- The item definition uses format version **1.20.50**.
+- The Resource Pack manifest declares a minimum engine version of **1.16.0**.
 
-For best compatibility, use a Bedrock version that supports the item definition format used by this add-on. Compatibility may vary across game versions.
+For the most reliable experience, use a Minecraft Bedrock version that supports the item definition format. Actual compatibility can vary by game version.
 
-## Installation
+## Source code
 
-1. Download the `.mcaddon` release/package.
-2. Open the file with Minecraft Bedrock Edition.
-3. Wait for Minecraft to import both packs.
-4. In your world settings, enable **The ZULFIQAR Add-On Behavior Pack** and **The ZULFIQAR Add-On Resource Pack**.
-5. Enter the world and obtain the item using the item identifier `fedibeti:zulfiqar` (for example, with the appropriate Bedrock give command).
+The editable source is included in this repository:
 
-## Source structure
-
+```text
+.
+├── behavior_pack/
+│   ├── manifest.json
+│   └── items/
+│       └── zulfiqar.item.json
+├── resource_pack/
+│   ├── manifest.json
+│   ├── texts/
+│   │   └── en_US.lang
+│   └── textures/
+│       ├── item_texture.json
+│       └── items/
+│           └── zulfiqar.png
+├── scripts/
+│   └── build_mcaddon.py
+├── .github/
+│   └── workflows/
+│       ├── release.yml
+│       └── validate.yml
+├── CHANGELOG.md
+└── COPYRIGHT.md
 ```
-behavior_pack/
-├── manifest.json
-└── items/
-    └── zulfiqar.item.json
 
-resource_pack/
-├── manifest.json
-├── texts/
-│   └── en_US.lang
-└── textures/
-    ├── item_texture.json
-    └── items/
-        └── zulfiqar.png
+## Build it yourself
+
+You need Python 3. Run this command from the repository root:
+
+```bash
+python scripts/build_mcaddon.py
 ```
 
-## Building the .mcaddon
+The script validates the pack JSON files and checks that the Behavior Pack and Resource Pack dependencies point to each other's manifest UUIDs. It then creates:
 
-The two pack folders are the editable source. To package them manually:
+```text
+dist/The-ZULFIQAR-Add-On.mcaddon
+```
 
-1. Zip the `behavior_pack` and `resource_pack` folders together.
-2. Rename the resulting archive from `.zip` to `.mcaddon`.
-3. Open the `.mcaddon` file with Minecraft to import it.
+The `dist/` folder is generated automatically and is not committed to the repository.
 
-Keep each pack's `manifest.json` at the root of its respective pack folder.
+## Automated builds and releases
+
+- Every push to `main`, pull request, or manual workflow run validates the source and builds an installable `.mcaddon` artifact.
+- Pushing a version tag such as `v1.0.0` triggers the release workflow, which builds the add-on and attaches the package to a GitHub Release.
+- The release workflow generates release notes automatically.
+
+## Project history
+
+See [CHANGELOG.md](CHANGELOG.md) for version history.
 
 ## Credits
 
 - **Creator:** FEDIBETI
-- **Item authoring tool recorded in pack metadata:** Blockbench Item Wizard 1.2.4
+- **Item authoring tool recorded in the original pack metadata:** Blockbench Item Wizard 1.2.4
 
-## Copyright
+## Copyright and disclaimer
 
-Copyright © 2026 FEDIBETI. All rights reserved for the original add-on files and original artwork created for this project, subject to any third-party rights that may apply.
+Copyright © 2026 FEDIBETI. All rights reserved for the original project files and artwork, subject to applicable third-party rights. See [COPYRIGHT.md](COPYRIGHT.md).
 
-See [COPYRIGHT.md](COPYRIGHT.md) for the project's copyright notice.
+The project does not claim ownership of the historical or cultural concept of Zulfiqar. Minecraft is a trademark of Microsoft. This is an independent community project and is not affiliated with, sponsored by, or endorsed by Mojang or Microsoft.
 
-The historical and cultural concept of Zulfiqar is not claimed as the creator's property. Minecraft is a trademark of Microsoft. This is an independent community add-on and is not affiliated with or endorsed by Mojang or Microsoft.
+## Bug reports
 
-## Reporting issues
-
-If you encounter an issue, please open a GitHub Issue and include:
+If you find a problem, [open an issue](https://github.com/FEDIBETI/The-ZULFIQAR-Add-On/issues) and include:
 - Your Minecraft Bedrock version.
 - Whether both packs are enabled.
-- The steps needed to reproduce the issue.
+- Steps to reproduce the issue.
 - Any relevant error message.
 
 ---
 
-Made by **FEDIBETI**. ⚔️
+**Made by FEDIBETI.** ⚔️
