@@ -12,7 +12,7 @@ The add-on introduces **ZULFIQAR**, a custom sword item, through a linked Behavi
 | --- | --- |
 | Item name | ZULFIQAR |
 | Identifier | `fedibeti:zulfiqar` |
-| Attack damage | 20 |
+| Declared item damage | 20 |
 | Maximum stack size | 1 |
 | Enchantability | 50 (sword slot) |
 | Custom texture | Included |
@@ -56,35 +56,54 @@ The editable source is included in this repository:
 │           └── zulfiqar.png
 ├── scripts/
 │   └── build_mcaddon.py
+├── tests/
+│   └── test_build.py
 ├── .github/
 │   └── workflows/
 │       ├── release.yml
 │       └── validate.yml
 ├── CHANGELOG.md
-└── COPYRIGHT.md
+├── COPYRIGHT.md
+└── DEVELOPMENT.md
 ```
 
-## Build it yourself
+## Build from source
 
-You need Python 3. Run this command from the repository root:
+Python 3.10 or newer is recommended. No third-party Python packages are required.
+
+Run the automated tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Validate the source without creating a package:
+
+```bash
+python scripts/build_mcaddon.py --check-only
+```
+
+Build the installable add-on:
 
 ```bash
 python scripts/build_mcaddon.py
 ```
 
-The script validates the pack JSON files and checks that the Behavior Pack and Resource Pack dependencies point to each other's manifest UUIDs. It then creates:
+The builder validates the manifests, cross-pack UUID dependencies, item definition, texture mapping, PNG asset, and localization entry. It creates two `.mcpack` archives and places them inside the outer `.mcaddon` archive, then checks the generated archive for integrity.
+
+The output is:
 
 ```text
 dist/The-ZULFIQAR-Add-On.mcaddon
 ```
 
-The `dist/` folder is generated automatically and is not committed to the repository.
+See [DEVELOPMENT.md](DEVELOPMENT.md) for the project structure and development workflow.
 
-## Automated builds and releases
+## Automated validation and releases
 
-- Every push to `main`, pull request, or manual workflow run validates the source and builds an installable `.mcaddon` artifact.
-- Pushing a version tag such as `v1.0.0` triggers the release workflow, which builds the add-on and attaches the package to a GitHub Release.
-- The release workflow generates release notes automatically.
+- Pushes to the development branches, pull requests, and manual workflow runs can run tests and build a temporary Actions artifact.
+- The validation workflow does **not** publish a GitHub Release.
+- The separate release workflow is triggered by a version tag such as `v1.0.0`. No release is created during normal source development.
 
 ## Project history
 
@@ -99,7 +118,7 @@ See [CHANGELOG.md](CHANGELOG.md) for version history.
 
 Copyright © 2026 FEDIBETI. All rights reserved for the original project files and artwork, subject to applicable third-party rights. See [COPYRIGHT.md](COPYRIGHT.md).
 
-The project does not claim ownership of the historical or cultural concept of Zulfiqar. Minecraft is a trademark of Microsoft. This is an independent community project and is not affiliated with, sponsored by, or endorsed by Mojang or Microsoft.
+The project does not claim ownership of the historical or cultural concept of Zulfiqar. Minecraft is a trademark of Microsoft. This is an independent project and is not affiliated with, sponsored by, or endorsed by Mojang or Microsoft.
 
 ## Bug reports
 
